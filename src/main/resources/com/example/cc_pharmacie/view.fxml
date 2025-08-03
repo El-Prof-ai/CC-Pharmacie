@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: #E5F5E0;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cc_pharmacie.ViewController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+
+   <center>
+
+      <VBox alignment="CENTER" spacing="10" BorderPane.alignment="CENTER">
+
+         <HBox alignment="CENTER" prefHeight="302.0" prefWidth="630.0" spacing="40.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);" styleClass="section-card">
+
+            <VBox alignment="CENTER" prefHeight="102.0" prefWidth="353.0" HBox.hgrow="NEVER">
+
+               <Label styleClass="section-title" text="Type your text here... ">
+                  <font>
+                     <Font name="Goudy Old Style" size="18.0" />
+                  </font>
+                  <VBox.margin>
+                     <Insets bottom="15.0" />
+                  </VBox.margin>
+               </Label>
+               <TextField fx:id="inputText" prefHeight="40" prefWidth="400.0" promptText="Eg : Pharmacy pipo" style="-fx-background-radius: 0 0 0 0; -fx-background-color: #f8f9fa;">
+                  <font>
+                     <Font name="Goudy Old Style" size="15.0" />
+                  </font>
+                  <padding>
+                     <Insets left="20.0" />
+                  </padding>
+               </TextField>
+               <Line endX="123.97443389892578" endY="1.0" startX="586.7716064453125" startY="0.9993653297424316" stroke="#0a8dff" strokeWidth="2.0" />
+               <ProgressBar fx:id="progressBar" prefWidth="200.0" style="-fx-accent: #4CAF50;" visible="false">
+                  <VBox.margin>
+                     <Insets bottom="10.0" top="10.0" />
+                  </VBox.margin>
+               </ProgressBar>
+               <Button onAction="#generateButton" prefHeight="29.0" prefWidth="150.0" style="-fx-background-color: #4CAF50; -fx-background-radius: 8;" text="Generate" textFill="WHITE">
+                  <font>
+                     <Font name="Goudy Old Style Bold" size="15.0" />
+                  </font>
+                  <VBox.margin>
+                     <Insets />
+                  </VBox.margin>
+               </Button>
+
+            </VBox>
+            <VBox alignment="CENTER" spacing="10.0">
+
+               <HBox spacing="5.0">
+
+                  <ComboBox fx:id="animationComboBox" prefHeight="40.0" prefWidth="200.0" promptText="Select Animation" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e9ecef;">
+                     <padding>
+                        <Insets left="10.0" />
+                     </padding>
+                  </ComboBox>
+                  <TextField fx:id="repeatCount" prefHeight="34.0" prefWidth="80.0" promptText="Repeat" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-width: 2; -fx-border-color: #e9ecef;-fx-background-color: #f8f9fa;" />
+                  <Button fx:id="addTextAnimation" mnemonicParsing="false" onAction="#addAnimations" prefHeight="40.0" prefWidth="65.0" style="-fx-background-color: #2196F3; -fx-background-radius: 8;" text="Add" textFill="WHITE">
+                     <font>
+                        <Font name="Goudy Old Style" size="13.0" />
+                     </font>
+                  </Button>
+
+               </HBox>
+               <TextArea fx:id="textAnimationsArea" editable="false" prefHeight="150.0" prefWidth="350.0" promptText="List of animations" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e9ecef; -fx-background-color: #f8f9fa;" wrapText="true">
+                  <font>
+                     <Font name="Garamond" size="12.0" />
+                  </font>
+                  <padding>
+                     <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  </padding>
+               </TextArea>
+
+            </VBox>
+            <padding>
+               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+
+         </HBox>
+         <Separator prefWidth="630.0" />
+         <HBox alignment="CENTER" prefHeight="423.0" prefWidth="580.0" spacing="15.0" styleClass="section-card">
+
+            <VBox alignment="CENTER" prefHeight="500.0" prefWidth="358.0" spacing="5.0" style="-fx-background-color: white;" HBox.hgrow="ALWAYS">
+
+               <HBox fx:id="matrixHbox" alignment="CENTER">
+
+                  <GridPane fx:id="ledMatrix" alignment="CENTER"
+                            hgap="3.0" vgap="3.0"
+                            prefHeight="262.0" prefWidth="260.0"
+                            style="-fx-background-color: #00072D; -fx-background-radius: 8; -fx-border-color: #e9ecef; -fx-border-radius: 8;">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="30.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </GridPane>
+
+               </HBox>
+               <ProgressBar fx:id="matrixProgressBar" prefWidth="200.0" style="-fx-accent: #4CAF50;" visible="false" />
+               <Button onAction="#generateMatrixButton" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #4CAF50; -fx-background-radius: 8;" text="Generate" textFill="WHITE">
+                  <font>
+                     <Font name="Goudy Old Style Bold" size="15.0" />
+                  </font>
+               </Button>
+
+            </VBox>
+            <VBox fx:id="control" alignment="CENTER" prefHeight="260.0" prefWidth="38.0">
+
+               <Button onAction="#addMatrix" prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: WHITE;">
+                  <graphic>
+                     <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+
+                        <Image url="@Images/plus.png" />
+
+                     </ImageView>
+                  </graphic>
+               </Button>
+               <Button fx:id="removeMatrix" disable="true" layoutX="10.0" layoutY="240.0" onAction="#removeMatrix" prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: WHITE;">
+                  <graphic>
+                     <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+
+                        <Image url="@Images/supprimer.png" />
+
+                     </ImageView>
+                  </graphic>
+               </Button>
+
+            </VBox>
+            <VBox alignment="CENTER" spacing="10.0">
+
+               <HBox spacing="5.0">
+
+                  <ComboBox fx:id="animationMatrixComboBox" prefHeight="40.0" prefWidth="200.0" promptText="Select Animation" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e9ecef;">
+                     <padding>
+                        <Insets left="10.0" />
+                     </padding>
+                  </ComboBox>
+                  <TextField fx:id="repeatCountMatrix" prefHeight="40.0" prefWidth="80.0" promptText="Repeat" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e9ecef; -fx-background-color: #f8f9fa;" />
+                  <Button fx:id="addMatrixAnimation" onAction="#addAnimations" prefHeight="40.0" prefWidth="65.0" style="-fx-background-color: #2196F3; -fx-background-radius: 8;" text="Add" textFill="WHITE">
+                     <font>
+                        <Font name="Goudy Old Style" size="13.0" />
+                     </font>
+                  </Button>
+
+               </HBox>
+               <TextArea fx:id="matrixAnimationsArea" editable="false" prefHeight="150.0" prefWidth="350.0" promptText="List of animations" style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e9ecef; -fx-background-color: #f8f9fa;" wrapText="true">
+                  <font>
+                     <Font name="Garamond" size="12.0" />
+                  </font>
+                  <padding>
+                     <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  </padding>
+               </TextArea>
+
+            </VBox>
+            <padding>
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+         </HBox>
+
+      </VBox>
+
+   </center>
+</BorderPane>
